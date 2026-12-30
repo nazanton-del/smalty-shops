@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Смалти Шопс (Smalty Shops) — Приватные эмуляторы Standoff 2</title>
+  <meta name="description" content="Смалти Шопс (Smalty Shops) — магазин приватных эмуляторов для Standoff 2: BlueStacks Nexomorph, ZeroAvg, LightReborn, Speedy-Terror, Security V2.">
+  <meta name="keywords" content="смалти шопс, smalty shops, эмуляторы standoff 2, стандофф 2 эмулятор, bluestacks nexomorph, zeroavg, security v2">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #0b0616; color: #fff; overflow-x: hidden; }
+    .hero { background: radial-gradient(circle at 20% 20%, rgba(157, 0, 255, .25), transparent 50%), linear-gradient(to bottom, rgba(14, 7, 30, .75), #0b0616); padding: 24px 24px 45px; }
+    .wrap { max-width: 1100px; width: 100%; margin: 0 auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.3rem; font-weight: 800; color: #fff; text-decoration: none; }
+    .brand span { font-family: Georgia, serif; font-style: italic; font-weight: 400; color: #ff85c0; }
+    .btn { background: linear-gradient(90deg, #ff2a85, #9d00ff); color: #fff; padding: 11px 20px; border-radius: 12px; border: none; cursor: pointer; font-weight: 700; text-decoration: none; display: inline-block; transition: opacity .2s, transform .1s; }
+    .btn:hover { opacity: .92; }
+    .btn:active { transform: scale(.98); }
+    .btn-s { background: rgba(255, 42, 133, .2); border: 1px solid #ff2a85; padding: 9px 14px; font-size: .9rem; }
+    h1 { font-size: 4.2rem; line-height: 1; margin: 12px 0; text-shadow: 0 0 30px rgba(255, 42, 133, .5); }
+    h1 em { display: block; font-family: Georgia, serif; font-style: italic; font-weight: 400; color: #ff85c0; }
+    @media(max-width: 600px) { h1 { font-size: 3rem; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 28px; }
+    .card { background: #140b24; border: 1px solid rgba(255, 255, 255, .1); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color .2s; }
+    .card:hover { border-color: #ff2a85; }
+    .tag { align-self: flex-start; font-size: .75rem; background: rgba(255, 42, 133, .2); color: #ff85c0; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
+    .card h3 { font-size: 1.4rem; margin: 12px 0; }
+    .card ul { list-style: none; color: #b8afc8; font-size: .95rem; line-height: 1.6; margin-bottom: 20px; }
+    .card li::before { content: "• "; color: #ff2a85; font-weight: 700; }
+    .price { font-size: 1.8rem; font-weight: 800; margin-bottom: 14px; }
+    .item { display: flex; justify-content: space-between; align-items: center; background: #1c1030; padding: 12px; border-radius: 10px; margin: 8px 0; }
+    .del { background: #ff2a85; border: none; color: #fff; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .85); justify-content: center; align-items: center; padding: 16px; z-index: 99; }
+    .box { background: #140b24; border: 1px solid rgba(255, 42, 133, .4); padding: 26px; border-radius: 20px; max-width: 420px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; }
+    input { width: 100%; padding: 11px; margin: 8px 0; border-radius: 10px; border: 1px solid #3c2661; background: #0b0616; color: #fff; outline: none; }
+    .close { position: absolute; right: 16px; top: 12px; font-size: 1.6rem; cursor: pointer; color: #9c8fb3; }
+    details { background: #140b24; border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; padding: 16px; margin-bottom: 10px; }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    summary::after { content: "▼"; color: #ff2a85; font-size: .8rem; }
+    details[open] summary::after { content: "▲"; }
+    details p { margin-top: 10px; color: #b8afc8; line-height: 1.5; font-size: .95rem; }
+    footer { text-align: center; padding: 30px 16px; border-top: 1px solid rgba(255, 255, 255, .1); color: #8c7ea6; font-size: .9rem; }
+    footer a { color: #ff85c0; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#">Smalty <span>Shops</span></a>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-s" onclick="openCart()">🛒 Корзина (<span id="cnt">0</span>)</button>
+          <span id="navAuth"></span>
+        </div>
+      </nav>
+      <div style="padding:55px 0 15px;max-width:650px">
+        <span style="color:#ff85c0;font-size:.85rem;letter-spacing:2px;font-weight:700">❄ ЗИМНИЙ СЕЗОН / 01</span>
+        <h1>Smalty<em>Shops</em></h1>
+        <p style="color:#d6cee3;font-size:1.1rem;line-height:1.5;margin-bottom:24px">
+          <strong>Смалти Шопс (Smalty Shops)</strong> — приватные эмуляторы Standoff 2. Добавляй в корзину, вводи промокод и получай доступ навсегда.
+        </p>
+        <a href="#shop" class="btn">Выбрать эмулятор ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="shop" style="padding:30px 24px">
+    <h2 style="font-size:2rem;margin-bottom:6px">Выбери свой эмулятор</h2>
+    <p style="color:#b8afc8">Любой за 99 ₽ — добавь нужные в корзину, там можно ввести промокод на скидку 10%.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="tag">Топ + подарок</span>
+          <h3>BLUESTACKS NEXOMORPH</h3>
+          <ul>
+            <li>Максимальный FPS и отклик мыши</li>
+            <li>КФГ, управление + закрытый видеогайд</li>
+            <li>Второй эмулятор в подарок</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">99 ₽</div>
+          <button class="btn" style="width:100%" onclick="add('BLUESTACKS NEXOMORPH', 99)">+ В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">360 FPS</span>
+          <h3>BLUESTACKS ZEROAVG</h3>
+          <ul>
+            <li>Анлок 360 FPS и фикс сенсы</li>
+            <li>Оптимизация NVIDIA/Windows</li>
+            <li>⚠ Win 11 на свой страх и риск</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">99 ₽</div>
+          <button class="btn" style="width:100%" onclick="add('BLUESTACKS ZEROAVG', 99)">+ В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Кастом сборка</span>
+          <h3>LIGHTREBORN BLUESTACKS</h3>
+          <ul>
+            <li>Сборка под любые ПК + утилиты</li>
+            <li>Готовые конфиги и видеогайд</li>
+            <li>⚠ Win 11 не гарантируется</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">99 ₽</div>
+          <button class="btn" style="width:100%" onclick="add('LIGHTREBORN BLUESTACKS', 99)">+ В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Без лагов</span>
+          <h3>SPEEDY-TERROR</h3>
+          <ul>
+            <li>Без рекламы, лагов и вылетов</li>
+            <li>Резкая сенса как в CS</li>
+            <li>Готовое управление и видеогайд</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">99 ₽</div>
+          <button class="btn" style="width:100%" onclick="add('SPEEDY-TERROR', 99)">+ В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">Движок Vulkan</span>
+          <h3>SECURITY V2</h3>
+          <ul>
+            <li>Тулка, автолок, редактор КФГ</li>
+            <li>Додж, 999 FPS, бинды F1–F10</li>
+            <li>Ультра-резкая сенса</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price">99 ₽</div>
+          <button class="btn" style="width:100%" onclick="add('SECURITY V2', 99)">+ В корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding:30px 24px">
+    <h2 style="font-size:2rem;margin-bottom:6px">Отзывы покупателей</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span style="color:#ffd166;font-weight:700">★★★★★ 5.0 • Игрок SO2</span>
+          <p style="margin-top:10px;color:#d6cee3;line-height:1.5">Взял NEXOMORPH, выдали сразу после оплаты. FPS вырос со 110 до 240, сенса не срывается.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span style="color:#ffd166;font-weight:700">★★★★★ 5.0 • Alex_Pro</span>
+          <p style="margin-top:10px;color:#d6cee3;line-height:1.5">Security V2 пушка, настроил по видеогайду за 5 минут, всё работает четко.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div>
+          <span style="color:#ffd166;font-weight:700">★★★★★ 5.0 • Artem_K</span>
+          <p style="margin-top:10px;color:#d6cee3;line-height:1.5">Спасибо @xentai4iki, помог разобраться с настройкой управления, рекомендую!</p>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:20px;text-align:center">
+      <a href="#" onclick="openTg('smaltyOTZIV');return false" class="btn btn-s">Смотреть все отзывы в Telegram (@smaltyOTZIV) ↗</a>
+    </p>
+  </div>
+
+  <div class="wrap" style="padding:30px 24px 60px">
+    <h2 style="font-size:2rem;margin-bottom:20px">Вопросы и ответы</h2>
+    <details>
+      <summary>Где скачать эмулятор и видео настройки?</summary>
+      <p>Создай аккаунт, напиши @xentai4iki — после выдачи обе ссылки появятся в Личном кабинете.</p>
+    </details>
+    <details>
+      <summary>Как применить промокод?</summary>
+      <p>Добавь нужные товары в корзину, открой её вверху страницы и введи промокод для скидки 10% на весь заказ.</p>
+    </details>
+  </div>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>Smalty Shops (Смалти Шопс) • Standoff 2</span>
+      <a href="#" onclick="openTg('xentai4iki');return false">@xentai4iki</a>
+    </div>
+  </footer>
+
+  <div id="mCart" class="modal" onclick="if(event.target==this)closeAll()">
+    <div class="box">
+      <span class="close" onclick="closeAll()">×</span>
+      <h3 style="margin-bottom:12px">🛒 Ваша корзина</h3>
+      <div id="cartList"></div>
+      <div id="cartFoot" style="display:none">
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <input id="pInp" placeholder="Промокод (SMALTY)" style="margin:0">
+          <button class="btn btn-s" onclick="applyPromo()">OK</button>
+        </div>
+        <p id="pMsg" style="font-size:.85rem;margin-top:6px"></p>
+        <p id="tot" style="font-size:1.3rem;font-weight:800;margin:14px 0"></p>
+        <button id="payBtn" onclick="payTg()" class="btn" style="width:100%;text-align:center">Оплатить в Telegram ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mAuth" class="modal" onclick="if(event.target==this)closeAll()">
+    <div class="box">
+      <span class="close" onclick="closeAll()">×</span>
+      <div id="v1">
+        <h3 style="margin-bottom:10px">Вход в аккаунт</h3>
+        <input id="lU" placeholder="Логин">
+        <input id="lP" type="password" placeholder="Пароль">
+        <button class="btn" style="width:100%;margin-top:8px" onclick="doLog()">Войти</button>
+        <p style="text-align:center;margin-top:12px;font-size:.9rem">Нет аккаунта? <b style="color:#ff85c0;cursor:pointer" onclick="tog(2)">Регистрация</b></p>
+      </div>
+      <div id="v2" style="display:none">
+        <h3 style="margin-bottom:10px">Создать аккаунт</h3>
+        <input id="rU" placeholder="Придумай логин">
+        <input id="rP" type="password" placeholder="Придумай пароль">
+        <button class="btn" style="width:100%;margin-top:8px" onclick="doReg()">Зарегистрироваться</button>
+        <p style="text-align:center;margin-top:12px;font-size:.9rem">Уже есть аккаунт? <b style="color:#ff85c0;cursor:pointer" onclick="tog(1)">Войти</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="mCab" class="modal" onclick="if(event.target==this)closeAll()">
+    <div class="box">
+      <span class="close" onclick="closeAll()">×</span>
+      <h3>Личный кабинет</h3>
+      <div id="cabBody" style="margin:14px 0;line-height:1.7"></div>
+      <button onclick="openTg('xentai4iki')" class="btn" style="width:100%;text-align:center">Написать @xentai4iki ↗</button>
+    </div>
+  </div>
+
+  <script>
+    var cart = JSON.parse(localStorage.getItem('sm_cart') || '[]');
+    var usr = localStorage.getItem('sm_usr');
+    var disc = 0;
+    var orderTxt = '';
+
+    function openTg(user, text) {
+      var url = 'https://t.me' + '/' + user + (text ? '?text=' + encodeURIComponent(text) : '');
+      window.open(url, '_blank');
+    }
+
+    function payTg() {
+      openTg('xentai4iki', orderTxt);
+    }
+
+    function updCnt() {
+      document.getElementById('cnt').innerText = cart.length;
+    }
+
+    function add(n, p) {
+      cart.push({ n: n, p: p });
+      localStorage.setItem('sm_cart', JSON.stringify(cart));
+      updCnt();
+      openCart();
+    }
+
+    function delItem(i) {
+      cart.splice(i, 1);
+      localStorage.setItem('sm_cart', JSON.stringify(cart));
+      updCnt();
+      renderCart();
+    }
+
+    function applyPromo() {
+      var v = document.getElementById('pInp').value.trim().toUpperCase();
+      var m = document.getElementById('pMsg');
+      if (v === 'SMALTY') {
+        disc = 0.1;
+        m.style.color = '#7ae582';
+        m.innerText = '✔ Промокод SMALTY применён! Скидка 10%.';
+      } else {
+        disc = 0;
+        m.style.color = '#ff85c0';
+        m.innerText = '✖ Неверный промокод.';
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      var list = document.getElementById('cartList');
+      var foot = document.getElementById('cartFoot');
+      if (!cart.length) {
+        list.innerHTML = '<p style="color:#b8afc8">Корзина пуста. Выберите эмулятор в каталоге!</p>';
+        foot.style.display = 'none';
+        return;
+      }
+      foot.style.display = 'block';
+      var html = '';
+      for (var i = 0; i < cart.length; i++) {
+        html += '<div class="item"><span>' + cart[i].n + '</span><div><b>' + cart[i].p + ' ₽</b> <button class="del" onclick="delItem(' + i + ')">×</button></div></div>';
+      }
+      list.innerHTML = html;
+
+      var sum = cart.length * 99;
+      var fin = disc ? Math.round(sum * (1 - disc)) : sum;
+      document.getElementById('tot').innerHTML = 'Итого: ' + (disc ? '<s style="color:#8c7ea6;font-size:1rem">' + sum + ' ₽</s> ' : '') + fin + ' ₽';
+
+      var arr = [];
+      for (var j = 0; j < cart.length; j++) arr.push(cart[j].n);
+      orderTxt = 'Привет! Хочу купить: ' + arr.join(', ') + (disc ? ' (промокод SMALTY -10%)' : '') + '. Итого: ' + fin + ' ₽.';
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('mCart').style.display = 'flex';
+    }
+
+    function tog(n) {
+      document.getElementById('v1').style.display = n == 1 ? 'block' : 'none';
+      document.getElementById('v2').style.display = n == 2 ? 'block' : 'none';
+    }
+
+    function openAuth(n) {
+      tog(n);
+      document.getElementById('mAuth').style.display = 'flex';
+    }
+
+    function closeAll() {
+      document.getElementById('mCart').style.display = 'none';
+      document.getElementById('mAuth').style.display = 'none';
+      document.getElementById('mCab').style.display = 'none';
+    }
+
+    function doLog() {
+      var u = document.getElementById('lU').value.trim();
+      var p = document.getElementById('lP').value.trim();
+      if (!u || !p) return alert('Заполните все поля!');
+      if (localStorage.getItem('sm_p_' + u) !== p) return alert('Неверный логин или пароль!');
+      localStorage.setItem('sm_usr', u);
+      usr = u;
+      closeAll();
+      drawNav();
+    }
+
+    function doReg() {
+      var u = document.getElementById('rU').value.trim();
+      var p = document.getElementById('rP').value.trim();
+      if (!u || !p) return alert('Придумайте логин и пароль!');
+      if (localStorage.getItem('sm_p_' + u)) return alert('Этот логин уже занят!');
+      localStorage.setItem('sm_p_' + u, p);
+      localStorage.setItem('sm_usr', u);
+      usr = u;
+      closeAll();
+      drawNav();
+    }
+
+    function drawNav() {
+      var nav = document.getElementById('navAuth');
+      if (usr) {
+        nav.innerHTML = '<button class="btn btn-s" onclick="openCab()">👤 ' + usr + '</button> <button class="btn btn-s" style="padding:9px 10px" onclick="out()">Выйти</button>';
+      } else {
+        nav.innerHTML = '<button class="btn btn-s" onclick="openAuth(1)">Войти</button> <button class="btn" style="padding:9px 14px;font-size:.9rem" onclick="openAuth(2)">Создать аккаунт</button>';
+      }
+    }
+
+    function out() {
+      localStorage.removeItem('sm_usr');
+      usr = null;
+      drawNav();
+    }
+
+    function openCab() {
+      document.getElementById('cabBody').innerHTML = 'Вы вошли как: <b style="color:#ff85c0">' + usr + '</b><br><br>После оплаты заказа в Telegram напишите свой логин менеджеру, чтобы получить доступ к эмулятору и закрытому видеогайду.';
+      document.getElementById('mCab').style.display = 'flex';
+    }
+
+    updCnt();
+    drawNav();
+  </script>
+</body>
+</html>
